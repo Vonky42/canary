@@ -1,6 +1,8 @@
 #![no_std]
 #![no_main]
 
+mod record;
+
 use cortex_m_rt::entry;
 use defmt_rtt as _;
 use panic_probe as _;
