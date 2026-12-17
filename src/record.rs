@@ -1,5 +1,6 @@
 //! Record struct of air quality metrics to be stores in both the
 //! RAM and Flash ring buffers.
+#![allow(unused)]
 
 #[repr(C)]
 struct Record {
@@ -23,6 +24,7 @@ impl Record {
         }
     }
 
+    // TODO: value range clamping?
     pub fn from_bytes(bytes: &[u8; 12]) -> Self {
         let (fields, _) = bytes.as_chunks::<2>();
         Self {
